@@ -1,0 +1,29 @@
+# Virtual environment
+.venv/
+
+# Secrets
+.env
+
+# Data (raw files are large; they are downloaded by a script)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Trained models
+models/
+*.joblib
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Personal working notes for Claude (kept local, never published)
+CLAUDE.local.md
