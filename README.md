@@ -25,7 +25,16 @@ Link and screenshot: to come.
 Source: DVF (Demandes de valeurs foncières), data.gouv.fr. Size and description: to come.
 
 ## Method
-Cleaning, models tested, metrics: to come.
+
+### Evaluation metric
+- **Primary metric: median absolute percentage error (median APE).** Half of the houses are estimated closer than this value. It is relative, as required by the cost of an error (step 1), symmetric (overestimating and underestimating count the same) and robust: a few cheap houses to renovate cannot dominate it.
+- **Secondary metric: share of houses estimated within ±15 %**, the usefulness threshold for a private individual. It tells how often the estimate is precise enough to act on.
+- **MAE in euros** is reported for intuition only: a 20,000 EUR error is not equally serious on every house.
+- **MAPE is not used for decisions:** a few low-priced houses with very large percentage errors inflate it (about 52 % versus a median APE of about 25 %).
+
+The price range shown in the app is a separate question: it will be calibrated so that it contains the true price for a stated share of houses (for example 8 out of 10).
+
+Cleaning and models tested: to come.
 
 ## Results
 Comparison table and key chart: to come.
