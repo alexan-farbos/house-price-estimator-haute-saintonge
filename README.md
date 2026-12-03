@@ -51,7 +51,19 @@ Final model: gradient boosting (`HistGradientBoostingRegressor`, absolute error 
 - Every algorithm tried, and every improvement, plateaus around 25 %: the limit comes from the information available in DVF (no condition, energy rating or renovation needs), not from the model.
 
 ## Error analysis and limits
-To come.
+
+Analysis of the errors on the 2025 test set (`notebooks/04_error_analysis.ipynb`):
+
+1. **The model pulls every house towards the middle.** The cheapest fifth of the houses is overestimated (median error about +100 %: a house sold 56,000 EUR is typically estimated around 100,000 EUR) and the most expensive fifth is underestimated (about -27 %). What makes a house unusually cheap or expensive (condition, renovation work, quality, view) is not in DVF, so the model falls back on a typical house with the same visible characteristics.
+2. **Large overestimates are far more frequent than large underestimates:** about 1 house in 5 is overestimated by more than 50 %, against 2 % underestimated by more than 50 %. The worst cases are houses sold 5,000-20,000 EUR, most likely ruins or houses needing full renovation.
+3. **The error is fairly even across segments:** about 23-26 % whatever the size, except houses under 60 m2 (33 %); slightly higher with agricultural land; no worse in small communes. An unusual group of identical 35 m2 houses in Ozillac is well estimated.
+4. **What drives the estimate (permutation importance):** living area by far, then garden, location as a whole, rooms, agricultural land and outbuildings. The sale date barely matters within 2021-2025.
+
+**Limits**
+- No information on condition, energy rating, renovation needs or quality: the main source of error, and the reason why the 80 % range is wide (0.50 to 1.53 times the estimate).
+- Estimates are least reliable at the extremes: very cheap houses are overestimated, very expensive ones underestimated.
+- Valid only for houses in Haute-Saintonge sold under 2021-2025 market conditions; not for apartments, other areas or a sharply changing market.
+- About 3,400 training sales: rare profiles (large estates, very small houses) rely on few examples.
 
 ## Installation and usage
 To come.
