@@ -15,6 +15,7 @@ executing==2.3.0
 fonttools==4.69.1
 h11==0.16.0
 idna==3.20
+iniconfig==2.3.1
 ipykernel==7.4.0
 ipython==9.19.1
 ipython_pygments_lexers==1.1.1
@@ -39,6 +40,7 @@ parso==0.8.7
 pexpect==4.9.0
 pillow==13.0.0
 platformdirs==4.14.9
+pluggy==1.7.0
 prompt_toolkit==3.0.53
 protobuf==7.36.2
 psutil==7.2.2
@@ -48,6 +50,7 @@ pyarrow==26.0.1
 pydeck==0.9.3
 Pygments==2.21.0
 pyparsing==3.3.3
+pytest==9.2.0
 python-dateutil==4.0.0
 python-multipart==0.0.34
 pyzmq==27.3.0
