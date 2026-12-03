@@ -37,7 +37,18 @@ The price range shown in the app is a separate question: it will be calibrated s
 Cleaning and models tested: to come.
 
 ## Results
-Comparison table and key chart: to come.
+
+Final model: gradient boosting (`HistGradientBoostingRegressor`, absolute error loss) with distances to market towns and to Bordeaux, tuned by 5-fold cross-validation on 2021-2024 sales. Evaluated **once** on the 693 sales of 2025, never seen during development.
+
+| Test set (2025) | Median APE | Within ±15 % | MAE |
+|---|---|---|---|
+| Rule of thumb: commune median price/m2 x living area | 28.6 % | 23.1 % | 54,100 EUR |
+| **Final model** | **24.7 %** | **32.2 %** | **48,100 EUR** |
+
+- The model beats the rule of thumb by about 4 points of median error and estimates 1 house in 3 within ±15 %, against fewer than 1 in 4.
+- The test score matches the cross-validation score (about 25 %): no overfitting, and the model still holds one year later.
+- **Price range:** 0.50 to 1.53 times the estimate, calibrated on the training set to contain the true price 8 times out of 10. On 2025 sales it contained the true price for 80 % of houses.
+- Every algorithm tried, and every improvement, plateaus around 25 %: the limit comes from the information available in DVF (no condition, energy rating or renovation needs), not from the model.
 
 ## Error analysis and limits
 To come.
