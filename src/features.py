@@ -40,7 +40,9 @@ def add_features(houses: pd.DataFrame) -> pd.DataFrame:
 
 def make_preprocessor() -> ColumnTransformer:
     numeric = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
-    categorical = OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=MIN_SALES_PER_COMMUNE)
+    categorical = OneHotEncoder(
+        handle_unknown="infrequent_if_exist", min_frequency=MIN_SALES_PER_COMMUNE, sparse_output=False
+    )
     return ColumnTransformer([
         ("numeric", numeric, NUMERIC_FEATURES),
         ("commune", categorical, CATEGORICAL_FEATURES),
