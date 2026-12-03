@@ -38,3 +38,7 @@ def summarize(cv_scores: dict[str, pd.DataFrame]) -> pd.DataFrame:
             col: f"{scores[col].mean():,.1f} ± {scores[col].std():,.1f}" for col in scores.columns
         }
     return pd.DataFrame(rows).T
+
+
+def median_ape(y_true, y_pred) -> float:
+    return float(np.median(np.abs(np.asarray(y_pred) - np.asarray(y_true)) / np.asarray(y_true)))
