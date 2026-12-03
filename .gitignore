@@ -10,9 +10,9 @@ data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 
-# Trained models
-models/
-*.joblib
+# Trained models (the app model is kept: the deployed app needs it)
+models/*
+!models/model.joblib
 
 # Python cache
 __pycache__/
